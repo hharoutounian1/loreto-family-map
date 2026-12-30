@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#075e70">
+<title>Villa del Palmar Loreto Family Map</title>
+<meta name="description" content="Tap around the resort: pools, food, kids, beach">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hharoutounian1.github.io/loreto-family-map/">
+<meta property="og:title" content="Villa del Palmar Loreto Family Map">
+<meta property="og:description" content="Tap around the resort: pools, food, kids, beach">
+<meta property="og:image" content="https://hharoutounian1.github.io/loreto-family-map/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="576">
+<meta property="og:image:alt" content="Villa del Palmar Loreto, Family Map · NYE 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Villa del Palmar Loreto Family Map">
+<meta name="twitter:description" content="Tap around the resort: pools, food, kids, beach">
+<meta name="twitter:image" content="https://hharoutounian1.github.io/loreto-family-map/cover.jpg">
+</head>
+<body>
+<div id="root"></div>
+<noscript>Enable JavaScript to use the interactive resort map.</noscript>
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#fffdf7;color:#173b42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}main{width:100%;max-width:720px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}header{margin:0 -12px;padding:24px 20px 20px;background:#075e70;color:white;border-radius:0 0 22px 22px}h1{font-size:28px;line-height:1.15;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:0 0 12px}.meta{font-size:14px;margin:0;color:#e5f6f5}section{margin-top:24px}p{font-size:16px;margin:0;line-height:1.6}a{color:#075e70;text-decoration:underline;display:inline-flex;align-items:center;min-height:32px}p a{display:inline}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e49b00;outline-offset:2px}details{background:#fff;border:1px solid #cbd8d5;border-radius:16px;padding:0 14px}summary{cursor:pointer;font-size:18px;font-weight:700;padding:16px 0}figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-radius:10px}figcaption{font-size:13px;color:#52656a;margin-top:6px}footer{text-align:center;color:#52656a;font-size:12px;line-height:1.6;margin-top:28px}@media(min-width:760px){main{padding:24px 24px 40px}header{margin:0;border-radius:22px;padding:30px 32px}h1{font-size:36px}section{margin-top:30px}}
+</style>
+<script>
+
+(function(){
+const states=[], effects=[];
+let idx=0;
+let dragging=false;
+const theme={bg:{base:'#fffdf7',subtle:'#f1f6ef',elevated:'#ffffff'},text:{primary:'#173b42',secondary:'#52656a'},border:{default:'#cbd8d5',strong:'#91aaa7'},font:{family:'-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif'}};
+const React={createElement:(type,props,...children)=>({type,props:props||{},children:children.flat(Infinity)})};
+const Kit={
+ useState(v){const i=idx++;if(!(i in states))states[i]=typeof v==='function'?v():v;return [states[i],n=>{states[i]=typeof n==='function'?n(states[i]):n;schedule();}];},
+ useEffect(fn){const i=idx++;if(!(i in states)){states[i]=true;effects.push(fn);}},
+ useRef(v){const i=idx++;if(!(i in states))states[i]={current:null};return states[i];},
+ getTheme(){return theme;}
+};
+for(const n of ['Page','PageMeta','Section','Text','TextLink','Image','Footnote'])Kit[n]=function(){};
+function forwardPointer(e,el){return {clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,currentTarget:el,target:e.target};}
+function renderNode(n){
+ if(n==null||n===false||n===true)return document.createTextNode('');
+ if(Array.isArray(n)){const f=document.createDocumentFragment();n.forEach(x=>f.appendChild(renderNode(x)));return f;}
+ if(typeof n!=='object')return document.createTextNode(String(n));
+ const {type,props,children}=n;
+ let el, target;
+ if(typeof type==='string'){
+   el=/^(svg|g|path|rect|circle|ellipse)$/.test(type)?document.createElementNS('http://www.w3.org/2000/svg',type):document.createElement(type);
+ }else if(type===Kit.Page){el=document.createElement('header');const h=document.createElement('h1');h.textContent=props.title;el.appendChild(h);el=document.createElement('main');el.appendChild(document.createElement('header'));el.firstChild.appendChild(h);}
+ else if(type===Kit.Section){
+   if(props.collapsible){el=document.createElement('section');const d=document.createElement('details');d.open=!!props.defaultOpen;const s=document.createElement('summary');s.textContent=props.heading;d.appendChild(s);el.appendChild(d);target=d;}
+   else {el=document.createElement('section');const h=document.createElement('h2');h.textContent=props.heading;el.appendChild(h);}
+   if(props.id)el.id=props.id;
+ }
+ else if(type===Kit.PageMeta){el=document.createElement('p');el.className='meta';}
+ else if(type===Kit.Text){el=document.createElement('p');}
+ else if(type===Kit.TextLink){el=document.createElement('a');el.href=props.href;el.target='_blank';el.rel='noopener noreferrer';}
+ else if(type===Kit.Image){el=document.createElement('figure');const im=document.createElement('img');im.src=props.src;im.alt=props.alt;im.width=1700;im.height=1800;im.loading='lazy';el.appendChild(im);if(props.caption){const c=document.createElement('figcaption');c.textContent=props.caption;el.appendChild(c);}}
+ else if(type===Kit.Footnote){el=document.createElement('footer');}
+ for(const [k,v] of Object.entries(props)){
+   if(k==='style'){for(const [sk,sv] of Object.entries(v)){el.style[sk]=(typeof sv==='number'&&!['zIndex','fontWeight','flex','opacity'].includes(sk))?sv+'px':sv;}}
+   else if(k==='ref'){if(v)v.current=el;}
+   else if(k.startsWith('on')&&typeof v==='function'){
+     if(k==='onPointerMove'){el._move=v;el.dataset.map='true';}
+     else if(k==='onPointerDown'){el.addEventListener('pointerdown',e=>{v(e);dragging=true;});}
+     else if(k==='onPointerUp'||k==='onPointerCancel'||k==='onPointerLeave'){}
+     else {const ev=k==='onChange'?'input':k.slice(2).toLowerCase();el.addEventListener(ev,v);}
+   }
+   else if(k==='disabled'){if(v)el.setAttribute('disabled','');}
+   else if(v!==undefined&&v!==null&&typeof type==='string'&&k!=='key'){
+     const mapped=['strokeWidth','strokeLinecap','strokeLinejoin'].includes(k)?k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()):k;
+     el.setAttribute(mapped,String(v));
+   }
+ }
+ children.forEach(c=>(target||el).appendChild(renderNode(c)));
+ if(type===Kit.Page){
+   const meta=el.querySelector(':scope > .meta');
+   if(meta)el.firstChild.appendChild(meta);
+ }
+ return el;
+}
+let scheduled=false, ending=null;
+function schedule(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;render();});}
+function render(){
+ const root=document.getElementById('root');
+ const active=document.activeElement;
+ const wasInput=active&&active.tagName==='INPUT';
+ const selStart=wasInput?active.selectionStart:null, selEnd=wasInput?active.selectionEnd:null;
+ const oldDetails=root.querySelector('details');
+ const oldOpen=oldDetails?oldDetails.open:false;
+ const buttonIndex=active&&active.tagName==='BUTTON'?Array.from(root.querySelectorAll('button')).indexOf(active):-1;
+ const buttonLabel=buttonIndex>=0?(active.getAttribute('aria-label')||active.textContent):null;
+ idx=0;
+ const tree=App();
+ const frag=document.createDocumentFragment();
+ frag.appendChild(renderNode(tree));
+ root.replaceChildren(frag);
+ const d=root.querySelector('details');if(d)d.open=oldOpen;
+ if(wasInput){const input=root.querySelector('input');input.focus({preventScroll:true});if(selStart!==null)input.setSelectionRange(selStart,selEnd);}
+ else if(buttonIndex>=0){
+   const bs=Array.from(root.querySelectorAll('button'));
+   const match=bs.find((b,i)=>i===buttonIndex&&(b.getAttribute('aria-label')||b.textContent)===buttonLabel)||bs.find(b=>(b.getAttribute('aria-label')||b.textContent)===buttonLabel);
+   if(match)match.focus({preventScroll:true});
+ }
+ const es=effects.splice(0);es.forEach(f=>f());
+}
+window.addEventListener('pointermove',e=>{if(!dragging)return;const m=document.querySelector('[data-map]');if(m&&m._move)m._move(forwardPointer(e,m));});
+function endDrag(){dragging=false;if(window.__endMapDrag)window.__endMapDrag();}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
+window.addEventListener('blur',endDrag);
+"use strict";
+const { Page, PageMeta, Section, Text, TextLink, Image, Footnote, useState, useEffect, useRef, getTheme } = Kit;
+const D = "https://villadelpalmarloreto.com/dining/";
+const PLACES = [
+    { id: "main", name: "Main Pool", icon: "🌊", cat: "pools", pts: [[920, 522]], desc: "The resort's main swimming pool, the big one in the middle of the grounds.", where: "Between Casa Mía and building T2.", keywords: "alberca principal swim swimming" },
+    { id: "kids", name: "Kids Pool", icon: "🐠", cat: "pools", tags: ["kids"], pts: [[774, 521]], desc: "A smaller pool for kids, just beside the Main Pool.", where: "On the beach side of the Main Pool.", keywords: "children child niños alberca swim" },
+    { id: "activity", name: "Activities Pool", icon: "🏐", cat: "pools", tags: ["kids", "beach"], pts: [[818, 617]], desc: "The resort's activities pool, near the long T1 building.", where: "Between the Kids Pool and building T1.", keywords: "games alberca actividades swim" },
+    { id: "elite", name: "Elite Pool", icon: "💦", cat: "pools", pts: [[1052, 400]], desc: "The Elite pool, beside the towel kiosk.", where: "Between building T3 and building T2.", keywords: "alberca swim" },
+    { id: "adult", name: "Adults Only Pool", icon: "😎", cat: "pools", pts: [[1063, 590]], desc: "Adults only. Kids can head to the Kids Pool on the other side of the Main Pool.", where: "Near building T2 and its lobby.", keywords: "adult alberca solo adultos swim" },
+    { id: "jac", name: "Jacuzzi", icon: "🫧", cat: "pools", pts: [[464, 101], [798, 417]], desc: "Two jacuzzis: one by the upper fire pit near the beach, and one between The Market and the Main Pool.", where: "Near the beach, and below The Market Restaurant.", keywords: "hot tub spa jacuzzi" },
+    { id: "r1", name: "The Market Restaurant", icon: "🥞", cat: "food", pts: [[750, 357]], desc: "International food, with buffet and à la carte dishes.", where: "Just below building T4, on the side facing the pools. Marked R1 on the paper map.", hours: ["Breakfast: 7:00 AM to 11:00 AM PT", "Lunch: 12:00 PM to 5:00 PM PT", "Dinner: 6:00 PM to 10:00 PM PT"], href: D + "market", keywords: "r1 eat food buffet international" },
+    { id: "r2", name: "Danzante Restaurant", icon: "🍽️", cat: "food", pts: [[563, 279]], desc: "Fine dining with prime cuts and fresh seafood.", where: "On the beach side of building T4. Marked R2 on the paper map.", hours: ["Dinner: 5:30 PM to 10:00 PM PT"], notes: ["Reservations required.", "Dress code: smart casual. Collared shirt for gentlemen, dress shoes for everyone. No sandals or flip-flops.", "Extra fee of 450 MXN per person, per visit, on the All Inclusive Plan."], href: D + "danzante", keywords: "r2 eat food dinner" },
+    { id: "r3", name: "Casa Mía Restaurant", icon: "🍕", cat: "food", pts: [[548, 451]], desc: "Italian food in an open-air restaurant, with lunch options like pizza, tacos and burgers.", where: "Between the beach and the Kids Pool. Marked R3 on the paper map.", hours: ["Lunch: 12:00 PM to 4:30 PM PT", "Dinner: 5:30 PM to 10:00 PM PT"], href: D + "casa-mia", keywords: "r3 casa mia eat food pasta italian" },
+    { id: "r4", name: "Casa Club", icon: "🍣", cat: "food", pts: [], desc: "Seafood and sushi. The resort now lists this restaurant as Clubhouse, overlooking the greens of TPC Danzante Bay.", where: "Your paper map lists Casa Club in its legend but does not mark it on the map.", hours: ["Breakfast: 7:00 AM to 11:00 AM PT", "Lunch: 12:00 PM to 4:30 PM PT", "Dinner: 5:30 PM to 10:00 PM PT"], notes: ["Reservations required."], href: D + "clubhouse", keywords: "r4 clubhouse golf eat food sushi" },
+    { id: "poolbar", name: "Pool Bar", icon: "🍹", cat: "food", tags: ["pools"], pts: [[849, 470]], desc: "Drinks and poolside food, including seafood and Mexican dishes.", where: "At the edge of the Main Pool, closest to The Market.", hours: ["Drinks: 11:00 AM to 5:30 PM PT", "Food: 12:00 PM to 5:00 PM PT"], href: D + "pool-bar", keywords: "bar de alberca cocktails" },
+    { id: "beachbar", name: "Beach Bar", icon: "🥥", cat: "food", tags: ["beach"], pts: [[245, 259]], desc: "Bar and grill on the sand, serving burgers, tacos and drinks.", where: "On the beach, opposite the upper beach access.", hours: ["Drinks: 11:00 AM to 9:30 PM PT", "Food: 12:00 PM to 9:00 PM PT"], href: D + "beach-bar", keywords: "bar de playa sandy burgers" },
+    { id: "shop", name: "Palmita Market", icon: "🛒", cat: "food", tags: ["services"], pts: [[1555, 237]], desc: "The resort market. This is separate from The Market Restaurant.", where: "Next to Sábila Spa, at the tennis court end of the resort.", keywords: "store shop snacks tienda" },
+    { id: "play", name: "Kids' Play Area", icon: "🛝", cat: "kids", pts: [[1164, 62]], desc: "An outdoor play area for kids.", where: "Next to the Kids' Club, at the edge of the resort above building T2.", keywords: "playground games children juegos" },
+    { id: "club", name: "Kids' Club Day Care", icon: "🧸", cat: "kids", pts: [[1208, 105]], desc: "The kids' club and day care.", where: "Between building T3 and the tennis courts, right by the Kids' Play Area.", keywords: "children childcare daycare club de niños" },
+    { id: "beach", name: "Beach Access", icon: "🏖️", cat: "beach", tags: ["kids"], pts: [[416, 290], [328, 615]], desc: "Two entrances from the resort grounds onto the sand.", where: "One is across from Danzante Restaurant. The other is near the lower fire pit, beside Starlight Terrace.", keywords: "sand sea ocean playa acceso" },
+    { id: "kayak", name: "Kayaks & Paddle Boards", icon: "🛶", cat: "beach", tags: ["kids"], pts: [[215, 96]], desc: "Kayaks and paddle boards on the beach.", where: "At the end of the beach closest to building T4.", keywords: "sup paddleboard canoe water sea" },
+    { id: "tennis", name: "Tennis Courts", icon: "🎾", cat: "beach", tags: ["kids"], pts: [[1397, 122], [1526, 130]], desc: "Two tennis courts side by side.", where: "Behind Sábila Spa, near the Kids' Club.", keywords: "sport racket cancha tenis" },
+    { id: "star", name: "Starlight Terrace", icon: "✨", cat: "beach", pts: [[465, 560]], desc: "Starlight Terrace, between Casa Mía and building T1.", where: "Near the lower beach access.", keywords: "terraza estrellas night evening" },
+    { id: "fire", name: "Fire Pit", icon: "🔥", cat: "beach", pts: [[432, 175], [303, 533]], desc: "Two fire pits along the path beside the beach.", where: "One is near the upper jacuzzi. The other is near Starlight Terrace.", keywords: "fogata bonfire night evening" },
+    { id: "craft", name: "Handcrafts Booth", icon: "🎨", cat: "beach", tags: ["kids", "services"], pts: [[1003, 470]], desc: "A booth for handmade crafts.", where: "Beside the Main Pool, near the towel kiosk.", keywords: "handicrafts crafts souvenirs artesanias" },
+    { id: "lobby", name: "Main Lobby, Front Desk & Bellboy", icon: "🏨", cat: "services", pts: [[1273, 524]], desc: "Front desk and bellboy, at the resort's main entrance.", where: "In the middle of building T2, facing the entrance driveway.", notes: ["Concierge: Ext. 4911", "Danzante Tours: Ext. 4301", "Real Estate: Ext. 4980 · 385"], keywords: "reception hotel check in check out luggage reception recepción reception tours concierge" },
+    { id: "spa", name: "Sábila Spa & Fitness Center", icon: "🪷", cat: "services", pts: [[1463, 235]], desc: "Spa and fitness center.", where: "Between the medical services and Palmita Market, beside the tennis courts.", keywords: "sabila gym massage workout fitness gimnasio" },
+    { id: "med", name: "Medical Services", icon: "🏥", cat: "services", pts: [[1368, 235]], desc: "Onsite medical services.", where: "Between a sales room and Sábila Spa, beside the tennis courts.", notes: ["Medical services: Ext. 4404"], keywords: "doctor nurse clinic sick health médico emergency" },
+    { id: "sales", name: "Sales Rooms", icon: "🏠", cat: "services", pts: [[577, 166], [1313, 232]], desc: "Two sales rooms: one beside building T4 and one beside the medical services.", where: "On the beach side of T4, and next to the tennis courts.", notes: ["Sales room: Ext. 4920"], keywords: "sales room sala de ventas" },
+    { id: "park", name: "Parking Lot", icon: "🅿️", cat: "services", pts: [[1389, 352]], desc: "The resort parking lot.", where: "On the entrance side of building T2, near the spa.", keywords: "car cars estacionamiento" },
+    { id: "atm", name: "ATM", icon: "💵", cat: "services", pts: [[1347, 317]], desc: "Cash machine. The resort map says it is under the parking lot.", where: "Below the parking lot, near building T2 and the medical services.", keywords: "cash money bank cajero" },
+    { id: "towel", name: "Towel Kiosk", icon: "🧺", cat: "services", tags: ["pools", "beach"], pts: [[998, 369]], desc: "Pick up towels here.", where: "Between building T3 and the Elite Pool.", keywords: "towels toallero toalla" },
+    { id: "lounge", name: "Elite Lounge", icon: "🛋️", cat: "services", pts: [[730, 273]], desc: "The Elite Lounge at building T4.", where: "On the side of T4 facing building T3, near The Market.", keywords: "elite lounge" },
+    { id: "wc", name: "Restrooms", icon: "🚻", cat: "services", pts: [[390, 228], [280, 582], [793, 273], [1317, 142], [595, 520], [1230, 482]], desc: "Six restrooms are marked: two along the beach, one between T4 and T3, one by Casa Mía, one by the tennis courts, and one at the lobby.", where: "Tap here to highlight every restroom on the map.", keywords: "bathroom bathrooms toilet toilets wc baños baño potty" },
+    { id: "t1", name: "Building T1", icon: "T1", cat: "buildings", pts: [[325, 775], [770, 772]], desc: "The long building that runs from the beach toward building T2.", where: "Along the edge of the resort beside the Activities Pool and Starlight Terrace.", keywords: "tower t1 room rooms hotel" },
+    { id: "t2", name: "Building T2", icon: "T2", cat: "buildings", pts: [[1248, 367], [1245, 671]], desc: "The long building that holds the main lobby.", where: "Between the central pools and the entrance driveway.", keywords: "tower t2 room rooms hotel" },
+    { id: "t3", name: "Building T3", icon: "T3", cat: "buildings", pts: [[929, 163]], desc: "A resort building between T4 and the Kids' Club.", where: "Near the towel kiosk and the Kids' Club.", keywords: "tower t3 room rooms hotel" },
+    { id: "t4", name: "Building T4", icon: "T4", cat: "buildings", pts: [[688, 160]], desc: "The resort building closest to the beach.", where: "Beside Danzante Restaurant, The Market and the Elite Lounge.", keywords: "tower t4 room rooms hotel" }
+];
+const CATS = [
+    { id: "pools", label: "Pools", color: "#087F9E", icon: "🌊" },
+    { id: "food", label: "Food & Drinks", color: "#C45125", icon: "🍽️" },
+    { id: "kids", label: "Kids", color: "#8250B5", icon: "🧸" },
+    { id: "beach", label: "Beach & Activities", color: "#217D59", icon: "🏖️" },
+    { id: "services", label: "Services", color: "#365C9C", icon: "🏨" },
+    { id: "buildings", label: "Buildings", color: "#443F38", icon: "🏢" }
+];
+const colorOf = (c) => CATS.find(x => x.id === c).color;
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// Approximate alignment to OpenStreetMap resort buildings. Pins themselves follow the brochure.
+const LAT0 = 25.7185, LON0 = -111.2335;
+const MX = 111320 * Math.cos(LAT0 * Math.PI / 180), MY = 110574;
+const KR = 0.12196527694791919, KI = -0.11733960613540609;
+const TX = -62.744187863867424, TY = 192.33354919927413;
+const KD = KR * KR + KI * KI;
+function inverseVec(e, n) {
+    return [(e * KR + n * KI) / KD, -((n * KR - e * KI) / KD)];
+}
+function toMap(lat, lon) {
+    return inverseVec((lon - LON0) * MX - TX, (lat - LAT0) * MY - TY);
+}
+function forward(p) {
+    return [KR * p[0] + KI * p[1] + TX, KI * p[0] - KR * p[1] + TY];
+}
+const METERS = Math.sqrt(KD);
+function App() {
+    const theme = getTheme();
+    const [portrait, setPortrait] = useState(true);
+    const [filter, setFilter] = useState("all");
+    const [query, setQuery] = useState("");
+    const [selected, setSelected] = useState("lobby");
+    const [view, setView] = useState(null);
+    const [showAll, setShowAll] = useState(false);
+    const [location, setLocation] = useState(null);
+    const [locMessage, setLocMessage] = useState("");
+    const [locating, setLocating] = useState(false);
+    const mapRef = useRef(null);
+    const drag = useRef(null);
+    const suppressClick = useRef(false);
+    useEffect(() => {
+        if (typeof window !== "undefined" && window.innerWidth >= 760)
+            setPortrait(false);
+    }, []);
+    const q = norm(query.trim());
+    const matches = PLACES.filter(p => {
+        if (q) {
+            const text = norm([p.name, p.desc, p.where, p.keywords || "", ...(p.notes || []), CATS.find(c => c.id === p.cat).label].join(" "));
+            return q.split(/\s+/).every((word) => text.includes(word));
+        }
+        return filter === "all" || p.cat === filter || (p.tags || []).includes(filter);
+    });
+    const matchIds = new Set(matches.map(p => p.id));
+    const current = PLACES.find(p => p.id === selected) || null;
+    const rot = (p) => portrait ? [864 - p[1], p[0]] : p;
+    const unrot = (p) => portrait ? [p[1], 864 - p[0]] : [p[0], p[1]];
+    const fullW = portrait ? 864 : 1600;
+    const fullH = portrait ? 1600 : 864;
+    let vw = fullW, vh = fullH, vx = 0, vy = 0;
+    if (view) {
+        if (portrait) {
+            vw = 864 / view.zoom;
+            vh = Math.min(1600, vw * 1.18);
+        }
+        else {
+            vw = 1600 / view.zoom;
+            vh = Math.min(864, vw * .72);
+        }
+        const c = rot(view.center);
+        vx = Math.max(0, Math.min(fullW - vw, c[0] - vw / 2));
+        vy = Math.max(0, Math.min(fullH - vh, c[1] - vh / 2));
+    }
+    const pct = (p) => { const r = rot(p); return { left: ((r[0] - vx) / vw) * 100, top: ((r[1] - vy) / vh) * 100 }; };
+    function focusPlace(p, scroll) {
+        setSelected(p.id);
+        if (p.pts.length) {
+            if (!matchIds.has(p.id)) {
+                setFilter("all");
+                setQuery("");
+            }
+            if (p.pts.length > 1) {
+                setView(null);
+            }
+            else {
+                const pt = p.pts[0];
+                const r = pct(pt);
+                if (scroll || r.left < 5 || r.left > 95 || r.top < 5 || r.top > 95) {
+                    setView({ center: pt, zoom: portrait ? 1.45 : 1.8 });
+                }
+            }
+        }
+        if (scroll && mapRef.current)
+            mapRef.current.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    function changeOrientation() {
+        setPortrait(!portrait);
+        setView(null);
+    }
+    function zoom(delta) {
+        const base = view ? view.zoom : 1;
+        const steps = portrait ? [1, 1.45, 1.9, 2.5] : [1, 1.45, 1.9, 2.5];
+        let idx = steps.findIndex(s => Math.abs(s - base) < .05);
+        if (idx < 0)
+            idx = 0;
+        const next = steps[Math.max(0, Math.min(steps.length - 1, idx + delta))];
+        if (next === 1) {
+            setView(null);
+            return;
+        }
+        const center = view ? view.center : (current && current.pts.length === 1 ? current.pts[0] : [800, 432]);
+        setView({ center, zoom: next });
+    }
+    function locate() {
+        if (typeof navigator === "undefined" || !navigator.geolocation) {
+            setLocMessage("Location isn't available here. Pick a place on the map and tap \"I'm at this place\".");
+            return;
+        }
+        setLocating(true);
+        setLocMessage("");
+        try {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                setLocating(false);
+                const p = toMap(pos.coords.latitude, pos.coords.longitude);
+                const accuracy = pos.coords.accuracy;
+                if (p[0] < 0 || p[0] > 1600 || p[1] < 0 || p[1] > 864) {
+                    setLocation(null);
+                    const e = (pos.coords.longitude - LON0) * MX, n = (pos.coords.latitude - LAT0) * MY;
+                    const km = Math.hypot(e, n) / 1000;
+                    setLocMessage("Your location is outside this resort map, about " + (km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km") + " from the resort center.");
+                    return;
+                }
+                setLocation({ p, accuracy });
+                setView(null);
+                const near = PLACES.flatMap(pl => pl.pts.map(pt => ({ name: pl.name, d: Math.hypot(pt[0] - p[0], pt[1] - p[1]) * METERS }))).sort((a, b) => a.d - b.d)[0];
+                setLocMessage("The blue dot is your approximate location" + (near ? ", near " + near.name : "") + ". Phone GPS accuracy: about " + Math.round(accuracy) + " m.");
+            }, (err) => {
+                setLocating(false);
+                setLocMessage(err.code === 1 ? "Location access is turned off. Pick a place on the map and tap \"I'm at this place\"." : "Your phone couldn't get a location. Pick a place on the map and tap \"I'm at this place\".");
+            }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 15000 });
+        }
+        catch {
+            setLocating(false);
+            setLocMessage("Location isn't available here. Pick a place on the map and tap \"I'm at this place\".");
+        }
+    }
+    function pointerDown(e) {
+        suppressClick.current = false;
+        if (!view)
+            return;
+        drag.current = { x: e.clientX, y: e.clientY, center: unrot([vx + vw / 2, vy + vh / 2]), moved: false, id: e.pointerId };
+    }
+    function pointerMove(e) {
+        const d = drag.current;
+        if (!d || !view || !mapRef.current)
+            return;
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        if (!d.moved && Math.hypot(dx, dy) < 8)
+            return;
+        d.moved = true;
+        suppressClick.current = true;
+        const rect = e.currentTarget.getBoundingClientRect();
+        if (!rect.width || !rect.height)
+            return;
+        const c = rot(d.center);
+        const nx = Math.max(vw / 2, Math.min(fullW - vw / 2, c[0] - dx / rect.width * vw));
+        const ny = Math.max(vh / 2, Math.min(fullH - vh / 2, c[1] - dy / rect.height * vh));
+        setView({ center: unrot([nx, ny]), zoom: view.zoom });
+    }
+    function pointerEnd() { drag.current = null; }
+    window.__endMapDrag = pointerEnd;
+    const control = {
+        minHeight: 44, padding: "8px 13px", borderRadius: 24, border: "1px solid " + theme.border.default,
+        background: theme.bg.elevated, color: theme.text.primary, fontFamily: theme.font.family,
+        fontSize: 14, fontWeight: 600, cursor: "pointer", lineHeight: "20px"
+    };
+    const active = { ...control, background: "#075E70", borderColor: "#075E70", color: "#FFFFFF" };
+    const row = { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" };
+    const quick = ["kids", "main", "wc", "beach", "kayak", "r3", "lobby", "towel", "atm"];
+    const list = q || filter !== "all" || showAll ? matches : quick.map(id => PLACES.find(p => p.id === id));
+    const pinSize = view ? (filter === "all" && !q ? 38 : 42) : (portrait ? 29 : 27);
+    const north = rot(inverseVec(0, 100));
+    const origin = rot([0, 0]);
+    const angle = Math.atan2(north[0] - origin[0], -(north[1] - origin[1])) * 180 / Math.PI;
+    const palms = [[520, 35], [560, 80], [470, 200], [470, 350], [410, 420], [490, 650], [650, 650], [700, 440], [850, 330], [850, 700 - 30], [1130, 300], [1130, 700], [1100, 40], [1320, 40], [1510, 430], [1530, 730], [1170, 550], [650, 600], [360, 680], [1080, 90], [1280, 60], [700, 460], [930, 350], [1450, 800], [180, 760], [170, 40], [300, 180]];
+    function label(text, p, bg, fg, extra) {
+        const r = pct(p);
+        if (r.left < 0 || r.left > 100 || r.top < 0 || r.top > 100)
+            return null;
+        return React.createElement("div", { key: text, "aria-hidden": "true", style: { position: "absolute", left: r.left + "%", top: r.top + "%", transform: "translate(-50%, -50%)", pointerEvents: "none", background: bg, color: fg, padding: "2px 7px", borderRadius: 10, fontSize: 12, fontWeight: 700, textAlign: "center", lineHeight: "17px", ...extra } }, text);
+    }
+    return React.createElement(Page, { title: "Villa del Palmar Loreto Family Map", width: "column" },
+        React.createElement(PageMeta, null, "Danzante Bay \u00B7 Loreto, Baja California Sur"),
+        React.createElement(Section, { id: "resort-map", heading: "Explore the resort" },
+            React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12, fontFamily: theme.font.family, color: theme.text.primary } },
+                React.createElement("div", { style: { display: "flex", gap: 8 } },
+                    React.createElement("input", { "aria-label": "Search the resort", type: "search", value: query, placeholder: "Search pools, pizza, restrooms, T2\u2026", onChange: (e) => { setQuery(e.target.value); setFilter("all"); setView(null); }, style: { flex: 1, minWidth: 0, minHeight: 48, boxSizing: "border-box", padding: "10px 14px", borderRadius: 14, border: "1px solid " + theme.border.strong, background: theme.bg.elevated, color: theme.text.primary, fontFamily: theme.font.family, fontSize: 16 } }),
+                    query ? React.createElement("button", { type: "button", style: control, onClick: () => setQuery("") }, "Clear") : null),
+                React.createElement("div", { style: row, role: "group", "aria-label": "Filter map" },
+                    React.createElement("button", { type: "button", "aria-pressed": filter === "all" && !q, style: filter === "all" && !q ? active : control, onClick: () => { setFilter("all"); setQuery(""); } }, "All"),
+                    CATS.map(c => React.createElement("button", { type: "button", key: c.id, "aria-pressed": filter === c.id, style: filter === c.id ? { ...active, background: c.color, borderColor: c.color } : control, onClick: () => { setQuery(""); setFilter(filter === c.id ? "all" : c.id); } },
+                        React.createElement("span", { "aria-hidden": "true", style: { display: "inline-block", width: 9, height: 9, borderRadius: 9, background: filter === c.id ? "#FFFFFF" : c.color, marginRight: 6 } }),
+                        c.label))),
+                React.createElement("div", { ref: mapRef, style: { scrollMarginTop: 12, display: "flex", flexDirection: "column", gap: 8 } },
+                    React.createElement("div", { style: row, role: "group", "aria-label": "Choose map area" },
+                        React.createElement("button", { type: "button", style: !view ? active : control, onClick: () => setView(null) }, "Whole resort"),
+                        React.createElement("button", { type: "button", style: control, onClick: () => setView({ center: [390, 430], zoom: portrait ? 1.45 : 1.7 }) }, "Beach side"),
+                        React.createElement("button", { type: "button", style: control, onClick: () => setView({ center: [870, 440], zoom: portrait ? 1.45 : 1.9 }) }, "Pool area"),
+                        React.createElement("button", { type: "button", style: control, onClick: () => setView({ center: [1310, 330], zoom: portrait ? 1.45 : 1.9 }) }, "Lobby & spa")),
+                    React.createElement("div", { onPointerDown: pointerDown, onPointerMove: pointerMove, onPointerUp: pointerEnd, onPointerCancel: pointerEnd, onPointerLeave: pointerEnd, style: { position: "relative", width: "100%", aspectRatio: String(vw / vh), overflow: "hidden", borderRadius: 20, border: "3px solid #075E70", boxSizing: "border-box", background: "#DCEFC0", touchAction: view ? "none" : "pan-y", userSelect: "none", cursor: view ? "grab" : "default" } },
+                        React.createElement("div", { style: { position: "absolute", inset: 0 } },
+                            React.createElement("svg", { viewBox: [vx, vy, vw, vh].join(" "), width: "100%", height: "100%", style: { position: "absolute", inset: 0, display: "block" }, "aria-hidden": "true" },
+                                React.createElement("g", { transform: portrait ? "matrix(0 1 -1 0 864 0)" : undefined },
+                                    React.createElement("rect", { x: "0", y: "0", width: "1600", height: "864", fill: "#D9EEC0" }),
+                                    React.createElement("path", { d: "M0 0H495C450 150 405 300 340 450C285 590 250 730 250 864H0Z", fill: "#FFEBB8" }),
+                                    React.createElement("path", { d: "M0 0H108C115 180 98 350 106 540C110 670 100 780 105 864H0Z", fill: "#58C7D1" }),
+                                    React.createElement("path", { d: "M108 0C115 180 98 350 106 540C110 670 100 780 105 864", fill: "none", stroke: "#B8F0E8", strokeWidth: "22" }),
+                                    React.createElement("path", { d: "M0 0H72C80 180 65 350 72 540C76 670 66 780 72 864H0Z", fill: "#35B1C5" }),
+                                    [45, 130, 220, 315, 405, 490, 580, 675, 760, 830].map((y, i) => React.createElement("path", { key: y, d: "M" + (i % 2 ? 15 : 35) + " " + y + "q12 -10 24 0t24 0", fill: "none", stroke: "#E4FAF7", strokeWidth: "4", strokeLinecap: "round" })),
+                                    React.createElement("path", { d: "M495 0C450 150 405 300 340 450C285 590 250 730 250 864", fill: "none", stroke: "#E9D19E", strokeWidth: "5" }),
+                                    React.createElement("path", { d: "M1300 280H1600V864H1260V690H1300Z", fill: "#F4E2BE" }),
+                                    React.createElement("path", { d: "M1600 790C1530 810 1480 760 1490 660C1500 560 1560 440 1460 400C1400 375 1320 400 1310 480L1310 560C1320 620 1430 650 1490 660M1410 570C1510 600 1510 740 1390 830L1300 864", fill: "none", stroke: "#FFF8E6", strokeWidth: "65", strokeLinejoin: "round" }),
+                                    React.createElement("ellipse", { cx: "1415", cy: "525", rx: "67", ry: "112", fill: "#B5D994", stroke: "#FFF8E6", strokeWidth: "12" }),
+                                    React.createElement("g", { fill: "none", stroke: "#FFF8E6", strokeWidth: "25", strokeLinecap: "round", strokeLinejoin: "round" },
+                                        React.createElement("path", { d: "M500 40C560 60 570 70 610 65M440 180C390 280 390 380 330 550L300 650" }),
+                                        React.createElement("path", { d: "M410 300C470 340 480 390 450 570C440 620 380 650 330 650" }),
+                                        React.createElement("path", { d: "M410 310C500 350 600 390 700 420C760 390 800 340 815 270C840 190 850 110 950 55C1040 30 1130 35 1240 100" }),
+                                        React.createElement("path", { d: "M450 570C550 640 650 620 750 650C900 680 1050 680 1190 670" }),
+                                        React.createElement("path", { d: "M700 420C650 480 650 590 750 650M815 270C880 330 970 350 1000 350C1090 330 1130 300 1240 300" }),
+                                        React.createElement("path", { d: "M700 650C900 650 1140 650 1230 525M1000 350C1150 350 1170 450 1230 525" }),
+                                        React.createElement("path", { d: "M1240 100C1300 90 1320 280 1320 300C1400 300 1530 300 1600 290" })),
+                                    [[175, 155], [170, 210], [160, 350], [155, 410], [150, 465], [160, 720], [155, 780], [285, 330], [300, 280], [290, 115]].map((p, i) => React.createElement("g", { key: i, transform: "translate(" + p[0] + " " + p[1] + ")" },
+                                        React.createElement("ellipse", { cx: "3", cy: "5", rx: "17", ry: "17", fill: "#E8D19C" }),
+                                        React.createElement("path", { d: "M-17 0A17 17 0 0 1 17 0Q8 7 0 0Q-8 7 -17 0Z", fill: i % 2 ? "#EF8C65" : "#F5A64B" }),
+                                        React.createElement("path", { d: "M0 0V17", stroke: "#9B7449", strokeWidth: "3" }))),
+                                    palms.map((p, i) => React.createElement("g", { key: i, transform: "translate(" + p[0] + " " + p[1] + ")" },
+                                        React.createElement("ellipse", { cx: "5", cy: "12", rx: "19", ry: "12", fill: "#C3DDA8" }),
+                                        React.createElement("path", { d: "M0 20Q-2 5 2 -5", stroke: "#A77D4D", strokeWidth: "6", fill: "none", strokeLinecap: "round" }),
+                                        React.createElement("path", { d: "M2 -5Q-20 -25 -27 -5Q-10 -8 2 -5Q-15 12 -20 12Q-2 12 2 -5Q24 15 27 8Q18 -5 2 -5Q25 -28 30 -14Q14 -15 2 -5Q0 -32 -8 -27Q-8 -12 2 -5", fill: i % 2 ? "#65AA70" : "#78B875", stroke: "#559C62", strokeWidth: "2" }))),
+                                    React.createElement("g", { fill: "#79D8E4", stroke: "#FFFFFF", strokeWidth: "9" },
+                                        React.createElement("path", { d: "M850 475C875 445 950 445 978 480C1010 520 980 580 925 588C865 595 825 555 832 520C834 502 840 486 850 475Z" }),
+                                        React.createElement("ellipse", { cx: "1050", cy: "402", rx: "48", ry: "34", transform: "rotate(-25 1050 402)" }),
+                                        React.createElement("ellipse", { cx: "770", cy: "523", rx: "42", ry: "34" }),
+                                        React.createElement("ellipse", { cx: "820", cy: "620", rx: "42", ry: "30" }),
+                                        React.createElement("ellipse", { cx: "1060", cy: "592", rx: "40", ry: "30" })),
+                                    React.createElement("g", { fill: "#A5E5E6", stroke: "#FFF8E6", strokeWidth: "7" },
+                                        React.createElement("circle", { cx: "464", cy: "101", r: "28" }),
+                                        React.createElement("circle", { cx: "798", cy: "417", r: "25" })),
+                                    React.createElement("path", { d: "M875 545q12 -8 24 0t24 0t24 0M845 495q12 -8 24 0t24 0", fill: "none", stroke: "#E4FBFA", strokeWidth: "5", strokeLinecap: "round" }),
+                                    React.createElement("rect", { x: "1325", y: "40", width: "265", height: "225", rx: "15", fill: "#A7CC8B", stroke: "#FFF8E6", strokeWidth: "8" }),
+                                    [1350, 1467].map(x => React.createElement("g", { key: x },
+                                        React.createElement("rect", { x: x, y: "65", width: "105", height: "145", rx: "3", fill: "#579FB0", stroke: "#FFFFFF", strokeWidth: "3" }),
+                                        React.createElement("path", { d: "M" + x + " 137h105 M" + (x + 52) + " 65v145 M" + (x + 15) + " 95h75v85h-75z", fill: "none", stroke: "#FFFFFF", strokeWidth: "2" }))),
+                                    React.createElement("rect", { x: "1295", y: "215", width: "300", height: "65", rx: "8", fill: "#E9B783", stroke: "#FFF8E6", strokeWidth: "6" }),
+                                    React.createElement("g", { fill: "#C97743", stroke: "#FFF8E6", strokeWidth: "8", strokeLinejoin: "round" },
+                                        React.createElement("path", { d: "M290 665L365 650L375 710L1205 700L1205 245L1190 190L1140 220L1110 180L1205 105L1265 155L1260 215L1290 330L1290 850L290 850Z", transform: "translate(10 13)", fill: "#B5C99B", stroke: "none" }),
+                                        React.createElement("path", { d: "M290 665L365 650L375 710L1205 700L292 710Z" }),
+                                        React.createElement("path", { d: "M292 660L365 650L378 710L1220 705L1220 848L290 848Z" }),
+                                        React.createElement("path", { d: "M1200 320L1150 285L1110 205L1205 112L1265 155L1255 220L1290 325L1290 838L1200 838Z" }),
+                                        React.createElement("path", { d: "M735 35L820 105L790 155L800 185L775 285L755 380L680 405L620 365L635 325L590 285L620 245L575 190L625 145L660 125Z" }),
+                                        React.createElement("path", { d: "M835 170L920 80L995 65L1070 165L1025 210L985 240L920 305L875 275Z" })),
+                                    React.createElement("g", { fill: "#F3C99B" },
+                                        React.createElement("path", { d: "M710 100L775 120L735 320L665 350L650 270L665 190Z" }),
+                                        React.createElement("path", { d: "M875 170L935 110L990 105L1025 165L920 260L865 190Z" }),
+                                        React.createElement("path", { d: "M1230 340h30v470h-30z" }),
+                                        React.createElement("path", { d: "M390 755h790v35h-790z" })),
+                                    React.createElement("g", { fill: "#B96539", stroke: "#FFF8E6", strokeWidth: "3" }, Array.from({ length: 12 }, (_, i) => 390 + i * 67).map(x => React.createElement("path", { key: x, d: "M" + x + " 715l28 25 -28 25 28 25 -28 30", fill: "none" }))),
+                                    React.createElement("circle", { cx: "550", cy: "453", r: "78", fill: "#F4D7AE", stroke: "#C98D5D", strokeWidth: "12" }),
+                                    React.createElement("circle", { cx: "550", cy: "453", r: "48", fill: "none", stroke: "#DDB080", strokeWidth: "5" }),
+                                    React.createElement("ellipse", { cx: "750", cy: "360", rx: "65", ry: "52", fill: "#F4D7AE", stroke: "#C98D5D", strokeWidth: "9" }),
+                                    React.createElement("rect", { x: "1290", y: "495", width: "100", height: "60", rx: "8", fill: "#FFFDF5", stroke: "#D7BE95", strokeWidth: "4" }),
+                                    React.createElement("g", { transform: "translate(55 440)" },
+                                        React.createElement("path", { d: "M-25 0Q-10 -15 10 0Q-10 15 -25 0ZM-25 0L-38 -10V10Z", fill: "#FFF8E6" })),
+                                    React.createElement("g", { transform: "translate(45 720) rotate(-15)" },
+                                        React.createElement("path", { d: "M-22 0Q-8 -13 10 0Q-8 13 -22 0ZM-22 0L-34 -9V9Z", fill: "#FFDB85" })))),
+                            label("Sea of Cortez", portrait ? [52, 300] : [52, 300], "#075E70", "#FFFFFF", portrait ? { width: 76, whiteSpace: "normal" } : { width: 72, whiteSpace: "normal", fontSize: 11 }),
+                            label("Beach", [180, 640], "rgba(255,248,230,.88)", "#59482B"),
+                            PLACES.filter(p => p.cat === "buildings" && !matchIds.has(p.id)).map(p => p.pts.map((pt, i) => React.createElement("div", { key: p.id + i }, label(p.icon, pt, "#FFF8E6", "#443F38", { position: "absolute" })))),
+                            PLACES.filter(p => matchIds.has(p.id)).flatMap(p => p.pts.map((pt, i) => {
+                                const r = pct(pt);
+                                if (r.left < -2 || r.left > 102 || r.top < -2 || r.top > 102)
+                                    return null;
+                                const isSel = selected === p.id;
+                                const size = isSel ? pinSize + 9 : pinSize;
+                                return React.createElement("button", { key: p.id + "-" + i, type: "button", "aria-label": p.name + (p.pts.length > 1 ? " " + (i + 1) : ""), "aria-pressed": isSel, title: p.name, onClick: () => { if (suppressClick.current) {
+                                        suppressClick.current = false;
+                                        return;
+                                    } setSelected(p.id); }, style: { position: "absolute", left: r.left + "%", top: r.top + "%", width: size, height: size, transform: "translate(-50%, -50%)", padding: 0, borderRadius: p.cat === "buildings" ? 8 : "50%", border: (isSel ? 3 : 2) + "px solid " + (isSel ? "#172C35" : "#FFFFFF"), background: colorOf(p.cat), color: "#FFFFFF", fontSize: p.cat === "buildings" ? 12 : (view ? 19 : 15), fontWeight: 800, fontFamily: theme.font.family, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", zIndex: isSel ? 10 : 4, boxShadow: isSel ? "0 0 0 4px #FFE17A, 0 3px 8px rgba(0,0,0,.35)" : "0 2px 4px rgba(0,0,0,.3)" } },
+                                    React.createElement("span", { "aria-hidden": "true" }, p.icon));
+                            })),
+                            location ? React.createElement("div", { style: { position: "absolute", left: pct(location.p).left + "%", top: pct(location.p).top + "%", transform: "translate(-50%, -50%)", zIndex: 20, pointerEvents: "none" } },
+                                React.createElement("div", { style: { width: 24, height: 24, borderRadius: 20, background: "#1463F3", border: "4px solid #FFFFFF", boxShadow: "0 0 0 8px rgba(20,99,243,.35)", boxSizing: "border-box" } }),
+                                React.createElement("div", { style: { position: "absolute", top: 28, left: "50%", transform: "translateX(-50%)", background: "#1249B5", color: "#FFFFFF", borderRadius: 8, padding: "2px 6px", fontSize: 11, fontWeight: 700, whiteSpace: "nowrap" } }, "You are here")) : null),
+                        React.createElement("div", { "aria-label": "Compass", style: { position: "absolute", right: 8, bottom: 8, width: 42, height: 48, borderRadius: 12, background: "rgba(255,255,255,.92)", color: "#173B42", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 800, pointerEvents: "none", zIndex: 15 } },
+                            React.createElement("span", { style: { display: "block", fontSize: 22, lineHeight: "24px", transform: "rotate(" + angle + "deg)" } }, "\u2191"),
+                            React.createElement("span", null, "North"))),
+                    React.createElement("div", { style: { ...row, justifyContent: "space-between" } },
+                        React.createElement("button", { type: "button", style: active, onClick: locate, disabled: locating }, locating ? "Finding you…" : "📍 You are here"),
+                        React.createElement("div", { style: row },
+                            React.createElement("button", { type: "button", style: { ...control, minWidth: 44 }, "aria-label": "Zoom out", disabled: !view, onClick: () => zoom(-1) }, "\u2212"),
+                            React.createElement("button", { type: "button", style: { ...control, minWidth: 44 }, "aria-label": "Zoom in", onClick: () => zoom(1) }, "+"),
+                            React.createElement("button", { type: "button", style: control, onClick: changeOrientation }, portrait ? "Paper map view" : "Tall phone view"))),
+                    React.createElement("div", { style: { fontSize: 13, lineHeight: "19px", color: theme.text.secondary } },
+                        view ? "Drag the map to move around. " : "",
+                        "Tap a pin to see what's there. ",
+                        portrait ? "The beach is at the top of this view." : "The beach is on the left, like your paper map."),
+                    locMessage ? React.createElement("div", { role: "status", style: { fontSize: 14, lineHeight: "21px", color: theme.text.primary } },
+                        locMessage,
+                        " ",
+                        location ? React.createElement("button", { type: "button", onClick: () => { setLocation(null); setLocMessage(""); }, style: { ...control, marginTop: 6 } }, "Clear location") : null) : null,
+                    current ? React.createElement("div", { "aria-live": "polite", style: { border: "1px solid " + theme.border.default, borderRadius: 16, padding: 16, background: theme.bg.subtle, display: "flex", flexDirection: "column", gap: 8 } },
+                        React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 12 } },
+                            React.createElement("div", { "aria-hidden": "true", style: { width: 48, height: 48, flexShrink: 0, borderRadius: 14, background: colorOf(current.cat), display: "flex", alignItems: "center", justifyContent: "center", fontSize: current.cat === "buildings" ? 18 : 25, color: "#FFFFFF", fontWeight: 800 } }, current.icon),
+                            React.createElement("div", { style: { flex: 1 } },
+                                React.createElement("div", { style: { fontSize: 20, lineHeight: "26px", fontWeight: 700 } }, current.name),
+                                React.createElement("div", { style: { fontSize: 13, lineHeight: "19px", color: theme.text.secondary } }, CATS.find(c => c.id === current.cat).label))),
+                        React.createElement("div", { style: { fontSize: 16, lineHeight: "23px" } }, current.desc),
+                        React.createElement("div", { style: { fontSize: 14, lineHeight: "21px", color: theme.text.secondary } }, current.where),
+                        current.notes ? current.notes.map(n => React.createElement("div", { key: n, style: { fontSize: 14, lineHeight: "21px" } }, n)) : null,
+                        current.hours ? React.createElement("div", { style: { fontSize: 14, lineHeight: "22px" } },
+                            React.createElement("div", { style: { fontWeight: 700 } }, "Open daily"),
+                            current.hours.map(h => React.createElement("div", { key: h }, h))) : null,
+                        React.createElement("div", { style: { ...row, marginTop: 4 } },
+                            current.pts.length === 1 ? React.createElement("button", { type: "button", style: control, onClick: () => setView({ center: current.pts[0], zoom: portrait ? 1.9 : 2.5 }) }, "Zoom to this place") : null,
+                            current.pts.length === 1 ? React.createElement("button", { type: "button", style: control, onClick: () => { setLocation({ p: current.pts[0], accuracy: 0, manual: current.name }); setLocMessage("You marked your location at " + current.name + "."); } }, "I'm at this place") : null,
+                            current.href ? React.createElement(TextLink, { href: current.href }, "Resort dining page") : null)) : null),
+                React.createElement("div", { style: { fontSize: 20, lineHeight: "26px", fontWeight: 700, marginTop: 10 } }, q ? "Search results" : filter !== "all" ? CATS.find(c => c.id === filter).label : "Where's…?"),
+                q || filter !== "all" ? React.createElement("div", { style: { fontSize: 14, color: theme.text.secondary } },
+                    matches.length,
+                    " ",
+                    matches.length === 1 ? "place" : "places",
+                    " found") : null,
+                list.length > 0 ? React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(145px, 1fr))", gap: 8 } }, list.map(p => React.createElement("button", { key: p.id, type: "button", onClick: () => focusPlace(p, true), style: { ...control, borderRadius: 14, minHeight: 60, padding: "10px 12px", display: "flex", alignItems: "center", gap: 10, textAlign: "left", borderColor: selected === p.id ? colorOf(p.cat) : theme.border.default } },
+                    React.createElement("span", { "aria-hidden": "true", style: { width: 32, height: 32, flexShrink: 0, borderRadius: 10, background: colorOf(p.cat), color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: p.cat === "buildings" ? 12 : 18 } }, p.icon),
+                    React.createElement("span", { style: { fontSize: 14, lineHeight: "19px" } }, p.name)))) : React.createElement("div", { style: { fontSize: 15 } },
+                    "No matching places. Search for another name, or ",
+                    React.createElement("button", { type: "button", style: control, onClick: () => { setQuery(""); setFilter("all"); } }, "show everything"),
+                    "."),
+                !q && filter === "all" ? React.createElement("button", { type: "button", style: control, onClick: () => setShowAll(!showAll) }, showAll ? "Show fewer places" : "Show all " + PLACES.length + " places") : null)),
+        React.createElement(Section, { heading: "Golf at TPC Danzante Bay" },
+            React.createElement(Text, null,
+                React.createElement(TextLink, { href: "https://tpcdanzantebay.com/" }, "TPC Danzante Bay"),
+                " is the 18-hole, par-72 golf course at the resort, designed by Rees Jones. The famous 17th hole is a par 3 perched 250 feet above the Sea of Cortez. The course also has an 18-hole putting course.")),
+        React.createElement(Section, { heading: "Original paper map", collapsible: true, defaultOpen: false },
+            React.createElement(Image, { src: "brochure.jpg", alt: "Original Villa del Palmar Loreto paper map and its legend", ratio: "1700/1800", fit: "contain", caption: "Your photo of the resort's paper map." })),
+        React.createElement(Footnote, null, "Map redrawn from your resort brochure; positions are approximate. Dining details from the official resort website, in local Loreto time. Location alignment uses OpenStreetMap building data."));
+}
+
+window.addEventListener('DOMContentLoaded',render);
+})();
+
+</script>
+</body>
+</html>
